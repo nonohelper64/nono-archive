@@ -1,0 +1,19 @@
+name: fix-names
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in [0-9]-*; do
+            if [ -e "$f" ]; then git mv "$f" "${f#*-}"; fi
+          done
+          git config user.name "nono"
+          git config user.email "nono@users.noreply.github.com"
+          git commit -m "fix file names" && git push || true
