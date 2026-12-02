@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أرشيف نونو</title>
+<meta name="theme-color" content="#0f1419">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أرشيف نونو">
+<style>
+:root{--bg:#0f1419;--panel:#171d25;--panel2:#1e2631;--line:#27303c;--text:#e8edf2;--dim:#8d99a8;--accent:#4cc2a5;--me:#005c4b;--nono:#202c33;--chatbg:#0b141a;--bt:#e9edef;--bm:rgba(233,237,239,.6);--mark:#5b4b00}
+[data-theme=light]{--bg:#f4f6f8;--panel:#fff;--panel2:#eef1f4;--line:#dde2e8;--text:#17202a;--dim:#5d6b7a;--accent:#0f8f74;--me:#d9fdd3;--nono:#fff;--chatbg:#efeae2;--bt:#111b21;--bm:rgba(17,27,33,.55);--mark:#fff1a8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;font-size:16px;line-height:1.55;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+button.primary{background:var(--accent);color:#06241d;border-color:transparent;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+a{color:var(--accent);word-break:break-all}
+.hidden{display:none!important}
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.card h1{margin:0 0 4px;font-size:22px}
+.msg{font-size:14px;color:var(--dim);min-height:20px}
+.msg.err{color:#ff8a80}.msg.ok{color:var(--accent)}
+.linkbtn{background:none;border:none;color:var(--accent);padding:4px;text-align:start}
+#app{height:100%;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;flex:1}
+.tabs{display:flex;gap:6px}
+body{overflow-x:hidden}
+header .tab{padding:6px 12px}
+header .tab.on{background:var(--accent);color:#06241d;border-color:transparent}
+#side{overflow:auto;border-inline-end:1px solid var(--line);background:var(--panel)}
+#main{overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.topic{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.topic:hover,.topic.on{background:var(--panel2)}
+.topic .em{font-size:24px;width:34px;text-align:center}
+.topic .t{flex:1;min-width:0}.topic .t b{display:block}.topic .t small{color:var(--dim)}
+.view{flex:1;overflow:auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.bar h2{margin:0;font-size:17px;flex:1}
+.back{display:none}
+.day{text-align:center;color:var(--dim);font-size:12px;margin:14px auto 8px;background:var(--panel);width:fit-content;padding:3px 12px;border-radius:8px}
+.view.chat{background:var(--chatbg)}
+.b{max-width:min(720px,84%);width:fit-content;padding:6px 10px 4px;border-radius:10px;margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--bt);box-shadow:0 1px .5px rgba(0,0,0,.25);line-height:1.5}
+.b.user{background:var(--me);margin-left:auto;margin-right:0;border-top-right-radius:2px}
+.b.nono{background:var(--nono);margin-right:auto;margin-left:0;border-top-left-radius:2px}
+.b a{color:#53bdeb}
+.b .m{display:block;font-size:11px;color:var(--bm);margin-top:2px;text-align:end}
+.b.hl{outline:2px solid var(--accent)}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.res{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel);cursor:pointer}
+.res small{color:var(--dim);display:block}
+.chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;margin-inline-end:6px}
+#q{margin-bottom:10px}
+.composer{padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:14px;display:flex;gap:8px;align-items:center}
+.composer input{flex:1}
+.note{color:var(--dim);font-size:13px;padding:12px 14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button.on{background:var(--accent);color:#06241d}
+.lk{padding:8px 0;border-bottom:1px solid var(--line)}
+.lk small{color:var(--dim);display:block}
+@media(max-width:760px){
+ #app{grid-template-columns:minmax(0,1fr)}
+ header{flex-wrap:wrap}
+ header h1{flex:1 1 auto}
+ .tabs{order:5;flex:1 0 100%}
+ .tabs .tab{flex:1;text-align:center}
+ header #back{display:none!important}
+ #side{border-inline-end:none}
+ #side{grid-column:1;grid-row:2}
+ #main{grid-column:1;grid-row:2}
+ body.in-chat #side{display:none}
+ body:not(.in-chat) #main.chatonly{display:none}
+ .back{display:inline-block}
+ header .tab{padding:6px 6px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="login" class="hidden">
+ <form class="card" id="loginForm">
+  <h1>أرشيف نونو</h1>
+  <div class="msg">مكان خاص بيوسف بس. سجّل دخولك.</div>
+  <input id="email" type="email" inputmode="email" autocomplete="username" placeholder="الإيميل" required dir="ltr">
+  <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر" dir="ltr">
+  <button class="primary" id="loginBtn" type="submit">دخول</button>
+  <button class="linkbtn" id="forgot" type="button">أول مرة أو نسيت كلمة السر؟ ابعتلي رابط على الإيميل</button>
+  <div class="msg" id="loginMsg"></div>
+ </form>
+</div>
+<div id="setpw" class="hidden" style="min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px">
+ <form class="card" id="setpwForm">
+  <h1>اختار كلمة سر جديدة</h1>
+  <div class="msg">اكتبها بنفسك هنا. محدش غيرك هيشوفها.</div>
+  <input id="npw" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة (8 حروف على الأقل)" minlength="8" required dir="ltr">
+  <input id="npw2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" minlength="8" required dir="ltr">
+  <button class="primary" type="submit">حفظ</button>
+  <div class="msg" id="setpwMsg"></div>
+ </form>
+</div>
+<div id="app" class="hidden">
+ <header>
+  <button class="back" id="back" aria-label="رجوع">→</button>
+  <h1>أرشيف نونو</h1>
+  <div class="tabs">
+  <button class="tab on" data-tab="chats">المحادثات</button>
+  <button class="tab" data-tab="search">بحث</button>
+  <button class="tab" data-tab="files">الملفات والروابط</button>
+  </div>
+  <button id="theme" aria-label="الوضع">🌓</button>
+  <button id="logout" aria-label="خروج">خروج</button>
+ </header>
+ <nav id="side"></nav>
+ <section id="main" class="chatonly"></section>
+</div>
+<script src="supabase.js"></script>
+<script>
+const SB_URL='https://gnmmjxxxjphbcwotugzx.supabase.co';
+const SB_KEY='sb_publishable_N0dBPSYhxsKvaWHgJ1Uf1Q_aQvrDp6A';
+let WITHHELD=0;
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDay=d=>new Date(d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',timeZone:'Africa/Cairo'});
+const fmtTime=d=>new Date(d).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});
+const dayKey=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+let topics=[],counts={},cur=null,tab='chats',recovery=false;
+const hashType=new URLSearchParams(location.hash.slice(1)).get('type');
+if(hashType==='recovery'||hashType==='invite')recovery=true;
+
+function show(id){for(const x of['login','setpw','app'])$('#'+x).classList.toggle('hidden',x!==id)}
+function linkify(t,q){let h=esc(t);h=h.replace(/(https?:\/\/[^\s<>"'،)]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');if(q){const e=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('('+esc(e)+')(?![^<]*>)','gi'),'<mark>$1</mark>')}return h}
+
+sb.auth.onAuthStateChange((ev,session)=>{
+ if(ev==='PASSWORD_RECOVERY'){recovery=true;show('setpw');return}
+ if(ev==='SIGNED_IN'&&session&&!recovery){start()}
+ if(ev==='SIGNED_OUT'){show('login')}
+});
+(async()=>{
+ const{data}=await sb.auth.getSession();
+ if(recovery&&data.session){show('setpw');return}
+ if(data.session)start();else show('login');
+})();
+
+$('#loginForm').onsubmit=async e=>{
+ e.preventDefault();const m=$('#loginMsg');m.className='msg';m.textContent='';
+ if(!$('#pw').value){m.textContent='اكتب كلمة السر، أو دوس على "ابعتلي رابط".';return}
+ $('#loginBtn').disabled=true;
+ const{error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pw').value});
+ $('#loginBtn').disabled=false;
+ if(error){m.className='msg err';m.textContent='الإيميل أو كلمة السر غلط.'}
+};
+$('#forgot').onclick=async()=>{
+ const m=$('#loginMsg');const em=$('#email').value.trim();
+ if(!em){m.className='msg err';m.textContent='اكتب الإيميل الأول.';return}
+ const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+ m.className=error?'msg err':'msg ok';
+ m.textContent=error?'معرفتش أبعت الرابط. جرب كمان شوية.':'لو الإيميل مسموح، هيوصلك رابط. افتحه من نفس الموبايل.';
+};
+$('#setpwForm').onsubmit=async e=>{
+ e.preventDefault();const m=$('#setpwMsg');m.className='msg';
+ if($('#npw').value!==$('#npw2').value){m.className='msg err';m.textContent='الكلمتين مش متطابقين.';return}
+ const{error}=await sb.auth.updateUser({password:$('#npw').value});
+ if(error){m.className='msg err';m.textContent='مقبلتش: '+error.message;return}
+ recovery=false;history.replaceState(null,'',location.pathname);start();
+};
+$('#logout').onclick=async()=>{await sb.auth.signOut();location.hash='';show('login')};
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t);$('meta[name=theme-color]').content=t==='dark'?'#0f1419':'#f4f6f8'};
+{const t=localStorage.getItem('theme');if(t){document.documentElement.dataset.theme=t;$('meta[name=theme-color]').content=t==='dark'?'#0f1419':'#f4f6f8'}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('#back').onclick=()=>{document.body.classList.remove('in-chat');cur=null;renderSide()};
+
+async function start(){
+ show('app');
+ const[t,c]=await Promise.all([sb.from('topics').select('*').order('sort'),sb.rpc?null:null]);
+ topics=t.data||[];
+ await Promise.all(topics.map(async x=>{const r=await sb.from('messages').select('id',{count:'exact',head:true}).eq('topic',x.id);counts[x.id]=r.count||0}));
+ topics=topics.filter(x=>counts[x.id]>0);
+ const w=await sb.from('withheld').select('id',{count:'exact',head:true});WITHHELD=w.count||0;
+ setTab(tab);
+}
+function setTab(t){
+ tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.body.classList.remove('in-chat');
+ renderSide();
+ if(t==='chats'){ if(cur)openTopic(cur,null,true);else $('#main').innerHTML='<div class="note">اختار موضوع من القايمة.</div>' }
+ if(t==='search')renderSearch();
+ if(t==='files')renderFiles();
+}
+function renderSide(){
+ const s=$('#side');
+ if(tab!=='chats'){s.innerHTML='';s.style.display=window.innerWidth>760?'':'none';return}
+ s.style.display='';
+ s.innerHTML=topics.map(x=>`<div class="topic ${cur===x.id?'on':''}" data-id="${x.id}"><span class="em">${esc(x.emoji||'')}</span><span class="t"><b>${esc(x.title)}</b><small>${counts[x.id]} رسالة</small></span></div>`).join('')+`<div class="note">${WITHHELD} رسالة اتحجبت (فيها باسوردات أو أكواد أو روابط دخول أو أرقام كروت). الموضوعات متقسمة بكلمات مفتاحية فممكن تلاقي رسالة في موضوع غلط.</div>`;
+ s.querySelectorAll('.topic').forEach(e=>e.onclick=()=>openTopic(e.dataset.id));
+}
+const PAGE=400;
+async function openTopic(id,focusMsg,keep){
+ cur=id;const tp=topics.find(x=>x.id===id);renderSide();
+ document.body.classList.add('in-chat');
+ const m=$('#main');
+ m.innerHTML=`<div class="bar"><button class="back" id="back2">→</button><h2>${esc(tp.emoji||'')} ${esc(tp.title)}</h2><button id="exp">تصدير Markdown</button></div><div class="view chat" id="view"></div><div class="composer"><input id="cin" placeholder="اكتب رسالة..." enterkeyhint="send"><button id="csend">إرسال</button></div>`;
+ $('#back2').onclick=$('#back').onclick;
+ $('#exp').onclick=()=>exportTopic(id,tp);
+ const v=$('#view');
+ const cin=$('#cin');
+ async function sendMsg(){
+  const b=cin.value.trim();if(!b)return;cin.value='';
+  const row={id:'sm-'+crypto.randomUUID().replace(/-/g,'').slice(0,16),topic:id,source:'site',author:'user',sent_at:new Date().toISOString(),body:b};
+  const f=document.createElement('div');f.innerHTML=html([row]);v.appendChild(f);v.scrollTop=v.scrollHeight;
+  counts[id]=(counts[id]||0)+1;renderSide();
+  const r=await sb.from('messages').insert(row);
+  if(r.error){const el=f.firstElementChild;if(el){el.style.opacity=.45;el.title='ماتبعتتش'}cin.value=b}
+ }
+ $('#csend').onclick=sendMsg;cin.onkeydown=e=>{if(e.key==='Enter')sendMsg()};
+ if(focusMsg){
+  const[a,b]=await Promise.all([
+   sb.from('messages').select('*').eq('topic',id).lt('sent_at',focusMsg.sent_at).order('sent_at',{ascending:false}).limit(60),
+   sb.from('messages').select('*').eq('topic',id).gte('sent_at',focusMsg.sent_at).order('sent_at').limit(60)]);
+  paint(v,[...(a.data||[]).reverse(),...(b.data||[])],focusMsg.id);
+ }else{
+  const r=await sb.from('messages').select('*').eq('topic',id).order('sent_at',{ascending:false}).limit(PAGE);
+  const rows=(r.data||[]).reverse();paint(v,rows);v.scrollTop=v.scrollHeight;
+  if(counts[id]>rows.length){
+   const bt=document.createElement('button');bt.textContent='تحميل رسائل أقدم';bt.style.margin='6px auto';bt.style.display='block';v.prepend(bt);
+   let oldest=rows[0].sent_at;
+   bt.onclick=async()=>{const o=await sb.from('messages').select('*').eq('topic',id).lt('sent_at',oldest).order('sent_at',{ascending:false}).limit(PAGE);const rr=(o.data||[]).reverse();if(!rr.length){bt.remove();return}
+    const h=v.scrollHeight;const f=document.createElement('div');f.innerHTML=html(rr);v.insertBefore(f,bt.nextSibling);oldest=rr[0].sent_at;v.scrollTop+=v.scrollHeight-h;if(rr.length<PAGE)bt.remove()};
+  }
+ }
+}
+function html(rows,q){
+ let last='',o='';
+ for(const r of rows){
+  const k=dayKey(r.sent_at);if(k!==last){o+=`<div class="day">${fmtDay(r.sent_at)}</div>`;last=k}
+  o+=`<div class="b ${r.author==='user'?'user':'nono'}" data-id="${r.id}" dir="auto">${linkify(r.body,q)}<span class="m">${r.author==='user'?'يوسف':'نونو'} · ${fmtTime(r.sent_at)} · ${r.source==='telegram'?'تيليجرام':r.source==='site'?'الموقع':'واتساب'}</span></div>`;
+ }
+ return o;
+}
+function paint(v,rows,focusId){
+ v.innerHTML=html(rows);
+ if(focusId){const e=v.querySelector(`[data-id="${CSS.escape(focusId)}"]`);if(e){e.classList.add('hl');e.scrollIntoView({block:'center'})}}
+}
+async function allMessages(id){
+ let out=[],from=0;
+ for(;;){const r=await sb.from('messages').select('*').eq('topic',id).order('sent_at').range(from,from+999);const d=r.data||[];out=out.concat(d);if(d.length<1000)break;from+=1000}
+ return out;
+}
+async function exportTopic(id,tp){
+ const rows=await allMessages(id);let md=`# ${tp.title}\n\n`,last='';
+ for(const r of rows){const k=dayKey(r.sent_at);if(k!==last){md+=`\n## ${k}\n\n`;last=k}
+  md+=`**${r.author==='user'?'يوسف':'نونو'}** (${fmtTime(r.sent_at)}):\n${r.body.split('\n').map(l=>'> '+l).join('\n')}\n\n`}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download=`nono-${id}.md`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function renderSearch(){
+ document.body.classList.add('in-chat');
+ $('#main').innerHTML=`<div class="view"><input id="q" type="search" placeholder="دوّر في كل المحادثات..." dir="auto" autofocus><div id="rs" class="note">اكتب كلمتين على الأقل.</div></div>`;
+ let tmr;$('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(runSearch,350)};
+}
+async function runSearch(){
+ const q=$('#q').value.trim();const rs=$('#rs');
+ if(q.length<2){rs.className='note';rs.textContent='اكتب كلمتين على الأقل.';return}
+ const esq=q.replace(/[%_\\]/g,'\\$&');
+ const r=await sb.from('messages').select('*').ilike('body','%'+esq+'%').order('sent_at',{ascending:false}).limit(100);
+ const d=r.data||[];rs.className='';
+ if(!d.length){rs.className='note';rs.textContent='مفيش نتايج.';return}
+ rs.innerHTML=`<div class="note">${d.length}${d.length===100?'+':''} نتيجة</div>`+d.map((x,i)=>{const tp=topics.find(t=>t.id===x.topic);return `<div class="res" data-i="${i}" dir="auto"><small><span class="chip">${esc(tp?tp.title:'')}</span>${fmtDay(x.sent_at)} ${fmtTime(x.sent_at)} · ${x.author==='user'?'يوسف':'نونو'}</small>${linkify(x.body.length>400?x.body.slice(0,400)+'...':x.body,q)}</div>`}).join('');
+ rs.querySelectorAll('.res').forEach(e=>e.onclick=()=>{const x=d[+e.dataset.i];tab='chats';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab==='chats'));openTopic(x.topic,x)});
+}
+let lkFilter='link';
+async function renderFiles(){
+ document.body.classList.add('in-chat');
+ const m=$('#main');m.innerHTML=`<div class="view"><div class="filters"><button data-k="link" class="${lkFilter==='link'?'on':''}">روابط</button><button data-k="media" class="${lkFilter==='media'?'on':''}">صور وملفات وصوتيات</button></div><div id="ls" class="note">جاري التحميل...</div></div>`;
+ m.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{lkFilter=b.dataset.k;renderFiles()});
+ const r=await sb.from('links').select('*').eq('kind',lkFilter).order('sent_at',{ascending:false}).limit(500);
+ const d=r.data||[];const ls=$('#ls');ls.className='';
+ if(!d.length){ls.className='note';ls.textContent='فاضي.';return}
+ ls.innerHTML=d.map((x,i)=>{const tp=topics.find(t=>t.id===x.topic);const meta=`<small><span class="chip">${esc(tp?tp.title:'')}</span>${fmtDay(x.sent_at)}</small>`;
+  return `<div class="lk" data-i="${i}" dir="auto">${lkFilter==='link'?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a>`:esc(x.url)}${meta}</div>`}).join('');
+ if(lkFilter==='media')ls.querySelectorAll('.lk').forEach(e=>{e.style.cursor='pointer';e.onclick=async()=>{const x=d[+e.dataset.i];const mm=await sb.from('messages').select('*').eq('id',x.message_id).single();if(mm.data){tab='chats';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab==='chats'));openTopic(mm.data.topic,mm.data)}}});
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
