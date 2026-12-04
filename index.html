@@ -280,10 +280,10 @@ async function openTopic(id,focusMsg,keep){
   const[a,b]=await Promise.all([
    sb.from('messages').select('*').eq('topic',id).lt('sent_at',focusMsg.sent_at).order('sent_at',{ascending:false}).limit(60),
    sb.from('messages').select('*').eq('topic',id).gte('sent_at',focusMsg.sent_at).order('sent_at').limit(60)]);
-  paint(v,[...(a.data||[]).reverse(),...(b.data||[])],focusMsg.id);markRead(id);
+  paint(v,[...(a.data||[]).reverse(),...(b.data||[])],focusMsg.id);startTickRefresh(id);
  }else{
   const r=await sb.from('messages').select('*').eq('topic',id).order('sent_at',{ascending:false}).limit(PAGE);
-  const rows=(r.data||[]).reverse();paint(v,rows);v.scrollTop=v.scrollHeight;markRead(id);
+  const rows=(r.data||[]).reverse();paint(v,rows);v.scrollTop=v.scrollHeight;startTickRefresh(id);
   if(counts[id]>rows.length){
    const bt=document.createElement('button');bt.textContent='تحميل رسائل أقدم';bt.style.margin='6px auto';bt.style.display='block';v.prepend(bt);
    let oldest=rows[0].sent_at;
@@ -296,7 +296,7 @@ function html(rows,q){
  let last='',o='';
  for(const r of rows){
   const k=dayKey(r.sent_at);if(k!==last){o+=`<div class="day">${fmtDay(r.sent_at)}</div>`;last=k}
-  const tick=(r.source==='site'&&r.author!=='user')?`<span class="tick ${r.read_at?'read':''}" data-tick="${r.id}">${r.read_at?'✓✓':'✓'}</span>`:'';
+  const tick=(r.source==='site'&&r.author==='user')?`<span class="tick ${r.delivered?'read':''}" data-tick="${r.id}" title="${r.delivered?'نونو شافتها':'اتبعتت'}">${r.delivered?'✓✓':'✓'}</span>`:'';
   o+=`<div class="b ${r.author==='user'?'user':'nono'}" data-id="${r.id}" dir="auto">${linkify(r.body,q)}<span class="m">${tick}${r.author==='user'?'يوسف':'نونو'} · ${fmtTime(r.sent_at)} · ${r.source==='telegram'?'تيليجرام':r.source==='site'?'الموقع':'واتساب'}</span></div>`;
  }
  return o;
@@ -305,12 +305,19 @@ function paint(v,rows,focusId){
  v.innerHTML=html(rows);
  if(focusId){const e=v.querySelector(`[data-id="${CSS.escape(focusId)}"]`);if(e){e.classList.add('hl');e.scrollIntoView({block:'center'})}}
 }
-async function markRead(id){
- try{
-  const u=await sb.from('messages').update({read_at:new Date().toISOString()}).eq('topic',id).eq('source','site').eq('author','nono').is('read_at',null);
-  if(u.error){console.warn('read receipts:',u.error.message);return}
-  document.querySelectorAll('#view [data-tick]').forEach(t=>{t.textContent='✓✓';t.classList.add('read')});
- }catch(e){console.warn(e)}
+let tickTimer=null;
+function startTickRefresh(id){
+ clearInterval(tickTimer);
+ tickTimer=setInterval(async()=>{
+  if(cur!==id)return;
+  try{
+   const r=await sb.from('messages').select('id,delivered').eq('topic',id).eq('source','site').eq('author','user').order('sent_at',{ascending:false}).limit(40);
+   for(const m of (r.data||[])){
+    const el=document.querySelector(`[data-tick="${m.id}"]`);
+    if(el){el.textContent=m.delivered?'✓✓':'✓';el.classList.toggle('read',!!m.delivered)}
+   }
+  }catch(e){}
+ },60000);
 }
 const COURSES=['أطفال','نسا','باطنة ٢','أسرة','نفسية','جراحة ٢','اختياري'];
 const QST={open:'مفتوح',done:'اتحل',graded:'النتيجة',pending:'لسه'};
