@@ -363,9 +363,8 @@ function paintQuizzes(){
   const list=qs.filter(x=>x.course===c);
   if(!list.length)continue;
   h+=`<div class="qcourse"><h3>${esc(c)}</h3>`+list.map(x=>`<div class="qcard" data-id="${x.id}">
-   <div class="qhead"><b dir="auto">${esc(x.title)}</b><span class="chip" style="border-color:${QCLR[x.status]||'#8d99a8'};color:${QCLR[x.status]||'#8d99a8'}">${QST[x.status]||esc(x.status||'')}</span></div>
+   <div class="qhead">${x.url?`<a class="qzlink" dir="auto" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)} ↗</a>`:`<b dir="auto">${esc(x.title)}</b>`}<span class="chip" style="border-color:${QCLR[x.status]||'#8d99a8'};color:${QCLR[x.status]||'#8d99a8'}">${QST[x.status]||esc(x.status||'')}</span></div>
    <small>${x.due_at?fmtDay(x.due_at):''} ${x.notes?'· '+esc(x.notes):''}</small>
-   ${x.url?`<div style="margin-top:6px"><a class="qzlink" href="${esc(x.url)}" target="_blank" rel="noopener">افتح الكويز ↗</a></div>`:''}
    <div class="qacts" data-id="${x.id}">
     ${Object.entries(QST).map(([k,v])=>`<button data-st="${k}" class="${x.status===k?'on':''}">${v}</button>`).join('')}
     <button data-link="1">${x.url?'تعديل اللينك':'ضيف لينك'}</button>
